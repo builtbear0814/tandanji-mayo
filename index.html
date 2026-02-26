@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>탄단지 마요 - 굶지 말고 관리해마요</title>
     <meta name="description" content="탄단지 마요 - 쉽고 재미있는 탄단지 계산기 및 식단 트래커. 득근과 다이어트를 위한 필수 앱!">
     <meta name="keywords" content="탄단지마요, 탄단지계산기, 식단기록, 다이어트, 벌크업, 매크로계산기">
     <meta property="og:title" content="탄단지 마요 - 굶지 말고 관리해마요">
     <meta property="og:description" content="나만의 스마트한 식단 비서, 탄단지 마요와 함께하세요!">
-    <title>탄단지 마요 - 굶지 말고 관리해마요</title>
     <style>
         :root {
             --primary-color: #4CAF50;
@@ -57,10 +57,7 @@
         }
         .btn-delete:hover { background-color: var(--delete-color); color: white; }
         
-        /* 알림 텍스트 */
         .info-text { font-size: 12px; color: #888; margin-top: 5px; line-height: 1.4; }
-        
-        /* 대시보드 */
         .result-box, .dashboard { margin-top: 20px; padding: 20px; border-radius: 15px; display: none; }
         .result-box { background-color: #e8f5e9; border: 1px solid #c8e6c9; }
         .dashboard { background-color: var(--dark-color); color: white; display: block; }
@@ -73,7 +70,6 @@
         .total-row { font-size: 20px; font-weight: bold; text-align: center; margin-bottom: 15px; color: var(--primary-color); border-bottom: 1px solid #ddd; padding-bottom: 10px; }
         .dash-total { font-size: 22px; color: #fff; border-bottom: 1px solid #555; padding-bottom: 10px; margin-bottom: 15px; }
 
-        /* 식단 로그 */
         .meal-log { margin-top: 25px; }
         .log-item {
             background: #f9f9f9; padding: 12px; border-radius: 10px;
@@ -81,45 +77,42 @@
             display: flex; justify-content: space-between; align-items: center;
         }
         
-        /* 광고용 섹션 */
         .ad-placeholder {
             width: 100%; max-width: 450px; background: #eee; border: 1px dashed #bbb;
             border-radius: 10px; padding: 15px; text-align: center; color: #999; font-size: 12px;
             margin-bottom: 20px;
         }
 
-        /* 하단 정보 */
-        footer { font-size: 11px; color: #aaa; text-align: center; max-width: 400px; line-height: 1.6; }
+        footer { font-size: 11px; color: #aaa; text-align: center; max-width: 400px; line-height: 1.6; margin-top: 20px; }
 
         #trackerPage { display: none; }
     </style>
 </head>
 <body>
 
-    <div class="ad-placeholder">광고 문의: builtbear0814@gmail.com<br>(광고 노출)</div>
+    <div class="ad-placeholder">광고 문의: builtbear0814@gmail.com<br>(추후 광고 노출)</div>
 
     <div class="app-container">
         
         <div id="calculatorPage">
-            <h2>🥗 스마트 영양 계산기</h2>
+            <h2>🥗 탄단지 마요</h2>
             <div class="input-group">
                 <label>성별 / 나이 (만)</label>
                 <div style="display: flex; gap: 10px;">
-                    <select id="gender" style="flex: 1;"><option value="male">남성</option><option value="female">여성</option></select>
-                    <input type="number" id="age" style="flex: 1;" value="25">
+                    <select id="gender"><option value="male">남성</option><option value="female">여성</option></select>
+                    <input type="number" id="age" value="25">
                 </div>
             </div>
             <div class="input-group">
                 <label>키(cm) / 현재 체중(kg)</label>
                 <div style="display: flex; gap: 10px;">
-                    <input type="number" id="height" style="flex: 1;" value="175">
-                    <input type="number" id="currentWeight" style="flex: 1;" value="75">
+                    <input type="number" id="height" value="175">
+                    <input type="number" id="currentWeight" value="75">
                 </div>
             </div>
             <div class="input-group">
                 <label>목표 체중(kg)</label>
                 <input type="number" id="goalWeight" value="70">
-                <p class="info-text">※ 다이어트 시 단백질 계산의 기준이 됩니다.</p>
             </div>
             <div class="input-group">
                 <label>활동량 및 목표</label>
@@ -131,7 +124,7 @@
                 </select>
                 <select id="goal">
                     <option value="diet">다이어트 (감량)</option>
-                    <option value="maintain" selected>체중 유지</option>
+                    <option value="maintain">체중 유지</option>
                     <option value="bulk">벌크업 (증량)</option>
                 </select>
             </div>
@@ -165,7 +158,7 @@
                 <label>음식 검색</label>
                 <input type="text" id="foodName" list="foodOptions" oninput="checkFood(this.value)" placeholder="예: 닭가슴살, 현미밥...">
                 <datalist id="foodOptions"></datalist>
-                <p class="info-text">💡 해당 음식이 검색되지 않는다면, <strong>아래 칸에 직접 탄단지 수치를 입력</strong>해주세요.</p>
+                <p class="info-text">💡 해당 음식이 검색되지 않는다면, 아래에 직접 입력해주세요.</p>
             </div>
 
             <div class="macro-grid" style="margin-bottom: 10px;">
@@ -181,30 +174,61 @@
                 <div id="logArea"></div>
             </div>
 
-            <button onclick="showPage('calculatorPage')" style="background-color: #999; margin-top: 20px;">⬅️ 설정 변경</button>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button onclick="showPage('calculatorPage')" style="background-color: #999; flex: 1;">⬅️ 설정 변경</button>
+                <button onclick="resetData()" style="background-color: var(--delete-color); flex: 1;">데이터 초기화</button>
+            </div>
         </div>
     </div>
 
     <footer>
-        [주의사항] 본 서비스에서 제공하는 수치는 계산식에 의한 참고용이며, 개인의 체질이나 건강 상태에 따라 다를 수 있습니다. 의학적 판단은 전문가와 상담하세요.<br>
-        &copy; 2024 YourProject Name. All rights reserved.
+        [주의사항] 본 서비스는 참고용입니다. 의학적 조언은 전문가와 상담하세요.<br>
+        &copy; 2024 탄단지 마요. All rights reserved.
     </footer>
 
     <script>
+    // 음식 데이터베이스
     const foodDB = [
         { name: "닭가슴살 (100g)", c: 0, p: 23, f: 1 },
         { name: "현미밥 (200g)", c: 65, p: 5, f: 1 },
         { name: "백미밥 (200g)", c: 66, p: 4, f: 0 },
-        { name: "고구마 (150g)", c: 30, p: 2, f: 0 },
         { name: "삶은계란 (1개)", c: 1, p: 6, f: 5 },
         { name: "바나나 (1개)", c: 23, p: 1, f: 0 },
-        { name: "신라면 (1봉)", c: 79, p: 10, f: 16 },
-        { name: "단백질쉐이크 (1회)", c: 3, p: 20, f: 1 },
-        { name: "사과 (1개)", c: 25, p: 0, f: 0 }
+        { name: "고구마 (150g)", c: 30, p: 2, f: 0 },
+        { name: "단백질쉐이크 (1회)", c: 3, p: 20, f: 1 }
     ];
 
     let targets = { kcal: 0, c: 0, p: 0, f: 0 };
     let mealLog = [];
+
+    // [데이터 불러오기] 페이지 로드 시 실행
+    window.onload = function() {
+        const savedTargets = localStorage.getItem('tandanji_targets');
+        const savedLog = localStorage.getItem('tandanji_log');
+        const savedInputs = localStorage.getItem('tandanji_inputs');
+
+        if (savedInputs) {
+            const inputs = JSON.parse(savedInputs);
+            document.getElementById('gender').value = inputs.gender;
+            document.getElementById('age').value = inputs.age;
+            document.getElementById('height').value = inputs.height;
+            document.getElementById('currentWeight').value = inputs.currentWeight;
+            document.getElementById('goalWeight').value = inputs.goalWeight;
+            document.getElementById('activity').value = inputs.activity;
+            document.getElementById('goal').value = inputs.goal;
+        }
+
+        if (savedTargets) {
+            targets = JSON.parse(savedTargets);
+            updateResultBox();
+            document.getElementById('resultBox').style.display = 'block';
+        }
+
+        if (savedLog) {
+            mealLog = JSON.parse(savedLog);
+            renderLog();
+        }
+    };
 
     function showPage(pageId) {
         document.getElementById('calculatorPage').style.display = (pageId === 'calculatorPage') ? 'block' : 'none';
@@ -214,36 +238,46 @@
     }
 
     function calculateMacros() {
-        const age = +document.getElementById('age').value;
-        const height = +document.getElementById('height').value;
-        const weight = +document.getElementById('currentWeight').value;
-        const goalWeight = +document.getElementById('goalWeight').value;
-        const activity = +document.getElementById('activity').value;
-        const gender = document.getElementById('gender').value;
-        const goal = document.getElementById('goal').value;
+        const inputs = {
+            gender: document.getElementById('gender').value,
+            age: +document.getElementById('age').value,
+            height: +document.getElementById('height').value,
+            currentWeight: +document.getElementById('currentWeight').value,
+            goalWeight: +document.getElementById('goalWeight').value,
+            activity: +document.getElementById('activity').value,
+            goal: document.getElementById('goal').value
+        };
 
-        let bmr = (10 * weight) + (6.25 * height) - (5 * age) + (gender === 'male' ? 5 : -161);
-        let tdee = bmr * activity;
+        let bmr = (10 * inputs.currentWeight) + (6.25 * inputs.height) - (5 * inputs.age) + (inputs.gender === 'male' ? 5 : -161);
+        let tdee = bmr * inputs.activity;
 
-        if (goal === 'diet') {
+        if (inputs.goal === 'diet') {
             targets.kcal = tdee - 500;
-            targets.p = goalWeight * 1.8;
-        } else if (goal === 'bulk') {
+            targets.p = inputs.goalWeight * 1.8;
+        } else if (inputs.goal === 'bulk') {
             targets.kcal = tdee + 300;
-            targets.p = weight * 2.0;
+            targets.p = inputs.currentWeight * 2.0;
         } else {
             targets.kcal = tdee;
-            targets.p = weight * 1.5;
+            targets.p = inputs.currentWeight * 1.5;
         }
 
         targets.f = (targets.kcal * 0.25) / 9;
         targets.c = (targets.kcal - (targets.p * 4) - (targets.f * 9)) / 4;
 
+        updateResultBox();
+        document.getElementById('resultBox').style.display = 'block';
+
+        // 데이터 저장
+        localStorage.setItem('tandanji_inputs', JSON.stringify(inputs));
+        localStorage.setItem('tandanji_targets', JSON.stringify(targets));
+    }
+
+    function updateResultBox() {
         document.getElementById('outKcal').innerText = Math.round(targets.kcal);
         document.getElementById('outCarbs').innerText = Math.round(targets.c);
         document.getElementById('outProtein').innerText = Math.round(targets.p);
         document.getElementById('outFat').innerText = Math.round(targets.f);
-        document.getElementById('resultBox').style.display = 'block';
     }
 
     function checkFood(val) {
@@ -256,7 +290,6 @@
                 list.appendChild(opt);
             }
         });
-
         const match = foodDB.find(f => f.name === val);
         if(match) {
             document.getElementById('foodCarbs').value = match.c;
@@ -269,16 +302,18 @@
         const c = +document.getElementById('foodCarbs').value || 0;
         const p = +document.getElementById('foodProtein').value || 0;
         const f = +document.getElementById('foodFat').value || 0;
-        const name = document.getElementById('foodName').value || "직접 입력 식사";
+        const name = document.getElementById('foodName').value || "식사";
 
         if(c+p+f === 0) return alert("영양 성분을 입력해주세요!");
 
-        const kcal = (c*4) + (p*4) + (f*9);
-        const newMeal = { id: Date.now(), name, c, p, f, kcal };
+        const newMeal = { id: Date.now(), name, c, p, f, kcal: (c*4)+(p*4)+(f*9) };
         mealLog.unshift(newMeal);
 
         renderLog();
         updateDashboard();
+        
+        // 식단 기록 저장
+        localStorage.setItem('tandanji_log', JSON.stringify(mealLog));
 
         document.getElementById('foodName').value = '';
         document.getElementById('foodCarbs').value = '';
@@ -290,19 +325,23 @@
         mealLog = mealLog.filter(meal => meal.id !== id);
         renderLog();
         updateDashboard();
+        localStorage.setItem('tandanji_log', JSON.stringify(mealLog));
+    }
+
+    function resetData() {
+        if(confirm("모든 데이터를 초기화하고 처음부터 다시 시작할까요?")) {
+            localStorage.clear();
+            location.reload();
+        }
     }
 
     function renderLog() {
         const logArea = document.getElementById('logArea');
-        logArea.innerHTML = '';
-        if(mealLog.length === 0) {
-            logArea.innerHTML = '<div style="color:#999; font-size:14px;">기록된 식단이 없습니다.</div>';
-            return;
-        }
+        logArea.innerHTML = mealLog.length ? '' : '<div style="color:#999; font-size:14px;">기록된 식단이 없습니다.</div>';
         mealLog.forEach(meal => {
             const item = document.createElement('div');
             item.className = 'log-item';
-            item.innerHTML = `<div><strong>${meal.name}</strong><br><small>${meal.kcal}kcal (탄${meal.c} 단${meal.p} 지${meal.f})</small></div><button class="btn-delete" onclick="deleteMeal(${meal.id})">삭제</button>`;
+            item.innerHTML = `<div><strong>${meal.name}</strong><br><small>${Math.round(meal.kcal)}kcal (탄${meal.c} 단${meal.p} 지${meal.f})</small></div><button class="btn-delete" onclick="deleteMeal(${meal.id})">삭제</button>`;
             logArea.appendChild(item);
         });
     }
@@ -313,17 +352,12 @@
             return acc;
         }, { c: 0, p: 0, f: 0, k: 0 });
 
-        const remC = Math.round(targets.c - eaten.c);
-        const remP = Math.round(targets.p - eaten.p);
-        const remF = Math.round(targets.f - eaten.f);
         const remK = Math.round(targets.kcal - eaten.k);
-
         document.getElementById('remKcal').innerHTML = remK < 0 ? `<span style="color:#ff5252">${remK}</span>` : remK;
-        document.getElementById('remCarbs').innerText = remC;
-        document.getElementById('remProtein').innerText = remP;
-        document.getElementById('remFat').innerText = remF;
+        document.getElementById('remCarbs').innerText = Math.round(targets.c - eaten.c);
+        document.getElementById('remProtein').innerText = Math.round(targets.p - eaten.p);
+        document.getElementById('remFat').innerText = Math.round(targets.f - eaten.f);
     }
     </script>
 </body>
-
 </html>
